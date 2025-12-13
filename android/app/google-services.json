@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "185947906404",
+    "project_id": "recepie-app-c252d",
+    "storage_bucket": "recepie-app-c252d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:185947906404:android:288ac9d7d9e6acb84c5a71",
+        "android_client_info": {
+          "package_name": "com.example.recepie_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAYvK6Tj-1hBBXsill6Ej7fKmM1EkvmS3E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

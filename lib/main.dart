@@ -1,13 +1,20 @@
+import 'firebase_options.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'screens/categories_screen.dart';
 import 'services/api_service.dart';
+import 'services/notification_service.dart';
 
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(MyApp());
-}
 
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+  await NotificationService().initNotifications();
+  runApp( MyApp());
+}
 
 
 class MyApp extends StatelessWidget {

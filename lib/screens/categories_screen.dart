@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../services/api_service.dart';
 import '../models/category.dart';
 import '../widgets/category_card.dart';
+import 'favourites_screen.dart';
 import 'meals_by_category_screen.dart';
 import 'meal_detail_screen.dart';
 
@@ -57,17 +58,28 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: AppBar(
-          title: Text('Categories'),
-          actions: [
-            IconButton(
-              tooltip: 'Random meal',
-              icon: Icon(Icons.shuffle),
-              onPressed: _openRandom,
-            )
-          ],
-        ),
-        body: FutureBuilder<List<Category>>(
+      appBar: AppBar(
+        title: Text('Categories'),
+        actions: [
+          IconButton(
+            tooltip: 'Favorites',
+            icon: Icon(Icons.favorite),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => FavoritesScreen()),
+              );
+            },
+          ),
+          IconButton(
+            tooltip: 'Random meal',
+            icon: Icon(Icons.shuffle),
+            onPressed: _openRandom,
+          ),
+        ],
+      ),
+
+      body: FutureBuilder<List<Category>>(
             future: _future,
             builder: (context, snapshot) {
               if (snapshot.connectionState != ConnectionState.done) {

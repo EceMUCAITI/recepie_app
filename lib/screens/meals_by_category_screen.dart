@@ -3,6 +3,7 @@ import '../services/api_service.dart';
 import '../models/meal_summary.dart';
 import '../widgets/meal_grid_tile.dart';
 import 'meal_detail_screen.dart';
+import '../services/favorites_service.dart';
 
 
 class MealsByCategoryScreen extends StatefulWidget {
@@ -41,10 +42,8 @@ class _MealsByCategoryScreenState extends State<MealsByCategoryScreen> {
       setState(() => _filtered = _all);
       return;
     }
-// Use server search for broader results, but keep only meals with same category name in result if possible
     final results = await widget.apiService.searchMeals(q);
     setState(() {
-// keep results whose name contains query (case-insensitive)
       _filtered = results.where((m) => m.name.toLowerCase().contains(q.toLowerCase())).toList();
     });
   }
@@ -81,16 +80,45 @@ class _MealsByCategoryScreenState extends State<MealsByCategoryScreen> {
                   itemCount: _filtered.length,
                   itemBuilder: (ctx, i) {
                     final meal = _filtered[i];
-                    return GestureDetector(
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (_) => MealDetailScreen(mealId: meal.id, apiService: widget.apiService)),
-                        );
-                      },
-                      child: MealGridTile(meal: meal),
+
+                    return Stack(
+                      children: [
+                        GestureDetector(
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => MealDetailScreen(
+                                  mealId: meal.id,
+                                  apiService: widget.apiService,
+                                ),
+                              ),
+                            );
+                          },
+                          child: MealGridTile(meal: meal),
+                        ),
+
+                        Positioned(
+                          top: 8,
+                          right: 8,
+                          child: IconButton(
+                            icon: Icon(
+                              meal.isFavorite ? Icons.favorite : Icons.favorite_border,
+                              color: Colors.red,
+                            ),
+                            onPressed: () {
+                              setState(() {
+                                final isNowFavorite = FavoriteService().toggleFavorite(meal);
+                                meal.isFavorite = isNowFavorite;
+                              });
+                              // later: save to Firebase
+                            },
+                          ),
+                        ),
+                      ],
                     );
                   },
+
                 ),
               ),
             ],
